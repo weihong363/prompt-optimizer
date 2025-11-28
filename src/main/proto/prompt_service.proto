@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package prompt;
+
+// The prompt service definition
+service PromptService {
+  // Optimizes a user prompt
+  rpc OptimizePrompt (OptimizePromptRequest) returns (OptimizePromptResponse);
+  
+  // Detects intent from a user prompt
+  rpc DetectIntent (DetectIntentRequest) returns (DetectIntentResponse);
+  
+  // Enriches a prompt with additional information
+  rpc EnrichPrompt (EnrichPromptRequest) returns (EnrichPromptResponse);
+}
+
+// Request message for optimizing a prompt
+message OptimizePromptRequest {
+  string prompt = 1;
+  string platform = 2;
+}
+
+// Response message for optimizing a prompt
+message OptimizePromptResponse {
+  string original_prompt = 1;
+  string optimized_prompt = 2;
+  string detected_intent = 3;
+  float confidence = 4;
+  string target_platform = 5;
+  KeyInformation key_information = 6;
+}
+
+// Request message for detecting intent
+message DetectIntentRequest {
+  string prompt = 1;
+}
+
+// Response message for detecting intent
+message DetectIntentResponse {
+  string prompt = 1;
+  string intent = 2;
+  float confidence = 3;
+  KeyInformation key_information = 4;
+}
+
+// Key information structure
+message KeyInformation {
+  string intent = 1;
+  string original_prompt = 2;
+  repeated string entities = 3;
+  repeated string keywords = 4;
+  string task_description = 5;
+  repeated string specific_requirements = 6;
+  repeated string missing_information = 7;
+}
+
+// Request message for enriching a prompt
+message EnrichPromptRequest {
+  string intent = 1;
+  repeated MissingInformation missing_infos = 2;
+  string original_prompt = 3;
+  repeated string keywords = 4;
+}
+
+// Response message for enriching a prompt
+message EnrichPromptResponse {
+  string enriched_prompt = 1;
+}
+
+// Missing information structure
+message MissingInformation {
+  string question = 1;
+  string answer = 2;
+}

@@ -1,0 +1,59 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: prompt-optimizer
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+grpc:
+  server:
+    port: 50051
+  client:
+    host: localhost
+    port: 50051
+    prompt-service:
+      address: 'static://localhost:50051'
+      enable-keep-alive: true
+      keep-alive-without-calls: true
+      plaintext: true
+      negotiation-type: PLAINTEXT
+
+cors:
+  allowed:
+    origins: "*"
+    headers: "*"
+    methods: "*"
+  allow:
+    credentials: false
+  max:
+    age: 3600
+
+app:
+  api:
+    title: Prompt Optimizer API - Test
+    description: Prompt Optimizer application API documentation - Test Environment
+    version: v1.0-test
+    contact:
+      name: Test Team
+      email: test@example.com
+    license:
+      name: Apache 2.0
+      url: http://springdoc.org
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  packages-to-scan: com.ironion.prompt.optimizer.controller
+  show-actuator: true
